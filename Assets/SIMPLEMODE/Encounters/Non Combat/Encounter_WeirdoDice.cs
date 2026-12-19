@@ -8,7 +8,7 @@ public class Encounter_WeirdoDice : Encounter
 
     public override string GetTooltipDescription()
     {
-        return "Do you want a weird dice??";
+        return "Do you want to change your basic dice??";
     }
 
     //HOW CAN I SKIP??? TO DO
@@ -17,9 +17,9 @@ public class Encounter_WeirdoDice : Encounter
         dicesController = Dices_Controller.Instance;
         foreach(Dice dice in dicesController.availableDices)
         {
-            if(dice.gameObject.name == Prefab_weirdDice.name) { return false; }
+            if(dice.gameObject.name == "Dice_6F") { return true; }
         }
-        return true;
+        return false;
     }
 
     public override IEnumerator OnEncounterEnter()
@@ -53,7 +53,7 @@ public class Encounter_WeirdoDice : Encounter
         }
         GameController_Simple.Instance.ChangeGameState(GameState.EncountersTransition);
     }
-    void onSkiped()
+    public void onSkiped()
     {
         GameController_Simple.Instance.ChangeGameState(GameState.EncountersTransition);
     }

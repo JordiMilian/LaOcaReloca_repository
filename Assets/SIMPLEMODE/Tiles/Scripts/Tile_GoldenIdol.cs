@@ -4,9 +4,10 @@ using System.Collections.Generic;
 using static StringTools;
 using NUnit.Framework;
 using Unity.VisualScripting;
-public class Tile_RacoonGang : TileInfo
+using System.Linq;
+public class Tile_GoldenIdol : TileInfo
 {
-    public int AmountToTake = 1;
+    public int DmgPerRat = 1;
     public float dmgPerMoney = 15;
     public int racoonsToCreate = 2;
     [SerializeField] TileConfig racoonToken_Config;
@@ -22,7 +23,8 @@ public class Tile_RacoonGang : TileInfo
     }
    public override IEnumerator OnPlayerStepped()
     { 
-        yield return base.OnPlayerStepped();
+        
+        /*
         int tmpAmount = AmountToTake;
         if(GameController.GetCurrentMoney() < AmountToTake)
         {
@@ -36,8 +38,19 @@ public class Tile_RacoonGang : TileInfo
             CoroutineRunner.instance.StartCoroutine( tile.AddBaseDamage(tmpAmount * dmgPerMoney));
         }
         yield return new WaitForSeconds(MessajesManager.instance.GetDurationMultiplier());
+        */
+
+        int ratsCount = 0;
+        foreach (TileController tile in BoardController.TilesList)
+        {
+            if (tile._Info.tileTags.Contains(TileTags.Rat)){ ratsCount++; }
+        }
+        yield return _Controller.C_IncreaseBaseDamage(ratsCount * DmgPerRat);
+
+        yield return base.OnPlayerStepped();
+
     }
-   public override string GetTooltipText() { return $"{OnCrossed} Loose {AmountToTake} MONEY and increase {AddDamageString(dmgPerMoney)} Adjacent Tiles\n{OnLanded} Spawn {racoonsToCreate} Racoons"; }
+   public override string GetTooltipText() { return $"{OnCrossed} Increase this tile {AddDamageString(DmgPerRat)} for each RAT on board.\n{OnLanded} Spawn {racoonsToCreate} GOLDEN RATS"; }
 
     IEnumerator CreateRandomRacoon()
     {
@@ -50,11 +63,11 @@ public class Tile_RacoonGang : TileInfo
 
     public override TileInfo GetCopy()
     {
-        Tile_RacoonGang newRacoon = (Tile_RacoonGang)CopyBaseStatsIntoOther(new Tile_RacoonGang());
+        Tile_GoldenIdol newRacoon = (Tile_GoldenIdol)CopyBaseStatsIntoOther(new Tile_GoldenIdol());
         newRacoon.dmgPerMoney = dmgPerMoney;
         newRacoon.racoonToken_Config = racoonToken_Config;
         newRacoon.racoonsToCreate = racoonsToCreate;
-        newRacoon.AmountToTake = AmountToTake;
+        newRacoon.DmgPerRat = DmgPerRat;
 
         return newRacoon;
     }

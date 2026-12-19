@@ -24,15 +24,16 @@ public class Tile_Mushroom : Tile_Plant
     IEnumerator CheckForDuplicate()
     {
         float randomValue = Random.Range(0f, 1f);
+        Debug.Log("Mushroom RNG: " + randomValue + "/" + changeToDuplicate);
         if(randomValue <= changeToDuplicate)
         {
             TileController newMushroom = TilesFactory.instance.InstantiateTileCopy(this);
-            newMushroom.SetBaseDamage(baseGrowth);
+            newMushroom.SetBaseDamage(0);
             int randomIndex = MathJ.GetRandomIndexInBoard(true);
             yield return BoardController.C_AddNewTile(newMushroom, randomIndex);
         }
     }
    //public override IEnumerator OnPlayerLanded() { yield return base.OnPlayerLanded(); }
 
-   public override string GetTooltipText() { return base.GetTooltipText()+ $"\n{OnRolledDice} {changeToDuplicate * 100}% change to spawn a copy of this tile with {baseGrowth} DMG"; }
+   public override string GetTooltipText() { return base.GetTooltipText()+ $"\n{OnRolledDice} {changeToDuplicate * 100}% chance to spawn another MUSHROOM with 0 DMG"; }
 }

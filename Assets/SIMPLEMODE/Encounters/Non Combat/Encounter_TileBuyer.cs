@@ -4,7 +4,7 @@ using UnityEngine;
 public class Encounter_TileBuyer : Encounter_SelectedTileEffect
 {
     [SerializeField] GameObject CanvasRoot;
-    Board_Controller_simple boardController;
+    Board_Controller_simple boardControllerHere;
 
     public override string GetMainButtonText()
     {
@@ -22,11 +22,11 @@ public class Encounter_TileBuyer : Encounter_SelectedTileEffect
         yield return base.OnEncounterEnter();
 
         CanvasRoot.SetActive(false);
-        boardController = Board_Controller_simple.Instance;
+        boardControllerHere = Board_Controller_simple.Instance;
 
-        if (!boardController.isBoardAssembled)
+        if (!boardControllerHere.isBoardAssembled)
         {
-            yield return boardController.C_AsembleBoard();
+            yield return boardControllerHere.C_AsembleBoard();
         }
         CanvasRoot.SetActive(true);
     }
@@ -55,7 +55,7 @@ public class Encounter_TileBuyer : Encounter_SelectedTileEffect
 
             GameController_Simple.Instance.AddMoney((int)soldTile.GetBaseDamage());
 
-            yield return boardController.C_RemoveTile(soldTile.indexInBoard);
+            yield return boardControllerHere.C_RemoveTile(soldTile.indexInBoard);
 
             GameController_Simple.Instance.ChangeGameState(GameState.EncountersTransition);
         }

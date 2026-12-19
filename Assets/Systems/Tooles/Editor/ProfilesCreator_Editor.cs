@@ -1,17 +1,21 @@
-using UnityEngine;
-using UnityEditor;
-using System.IO;
 using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
+using UnityEditor.Compilation;
+using UnityEngine;
+using UnityEngine.UI;
 
 [CustomEditor(typeof(ProfilesCreator))]
 public class ProfilesCreator_Editor : Editor
 {
-    /*
+    
     ProfilesCreator data;
     SerializedProperty prop_assetName, prop_folderName, prop_title;
     SerializedProperty prop_color, prop_baseDamage;
-    SerializedProperty prop_rarity, prop_tag;
-    bool useFolder;
+    SerializedProperty prop_rarity, prop_tag, prop_skills;
+    [SerializeField] bool useFolder;
     SerializedProperty prop_toyAssetName, prop_toyTitle;
 
     private void OnEnable()
@@ -23,24 +27,126 @@ public class ProfilesCreator_Editor : Editor
         prop_color = serializedObject.FindProperty("color");
         prop_baseDamage = serializedObject.FindProperty("baseDamage");
         prop_rarity = serializedObject.FindProperty("rarity");
-        prop_tag = serializedObject.FindProperty("tag");
+        prop_tag = serializedObject.FindProperty("tiletag");
+        prop_skills = serializedObject.FindProperty("genericSkills");
 
         prop_toyAssetName = serializedObject.FindProperty("ToyAssetName");
         prop_toyTitle = serializedObject.FindProperty("ToyTitle");
     }
 
-    public override void OnInspectorGUI()
-    {
-        CreateTileProfile();
-        ChangeName();
-        ToyProfileCreation();
-    }
 
     string newName;
     string oldName;
     string newTitle;
+
+    string scriptName, configName, folderName, configPath;
+
+    public override void OnInspectorGUI()
+    {
+        EditorGUILayout.PropertyField(prop_assetName);
+        serializedObject.ApplyModifiedProperties();
+
+        #region CHECK FOR SCRIPT
+        scriptName = "Tile_" + prop_assetName.stringValue;
+        string scriptPath = $"Assets/SIMPLEMODE/Tiles/Scripts/{scriptName}.cs";
+        
+        //Si no existeix, botons de crear
+        if (AssetDatabase.AssetPathExists(scriptPath) == false)
+        {
+            if (scriptName.Contains(' ') || scriptName == "")
+            {
+                EditorGUILayout.HelpBox("Not valid script name", MessageType.Error); return;
+            }
+            if (GUILayout.Button("Create Script"))
+            {
+                File.WriteAllText(scriptPath, GetEmptyTileProfileContent(scriptName));
+                AssetDatabase.Refresh();
+            }
+            return;
+        }
+        #endregion
+
+        #region CHECK FOR CONFIG
+        
+        configName = prop_assetName.stringValue;
+
+        if (ConfigsDatabase.GetTileConfigWithId(configName) != null)
+        {
+            EditorGUILayout.HelpBox("CONFIG ALREADY EXISTS", MessageType.Warning);
+            return;
+        }
+
+        #region CONFIG FOLDER
+        useFolder = EditorGUILayout.Toggle(useFolder);
+        if (useFolder)
+        {
+            EditorGUILayout.PropertyField(prop_folderName);
+        }
+        serializedObject.ApplyModifiedProperties();
+        if (useFolder) { configPath = $"Assets/Resources/Configs/{folderName}/{configName}.asset"; }
+        else { configPath = $"Assets/Resources/Configs/{configName}.asset"; }
+        #endregion
+
+        #endregion
+
+        CreateConfigSO();
+
+        //ChangeName();
+        //ToyProfileCreation();
+    }
+    void CreateConfigSO()
+    {
+       
+        EditorGUILayout.PropertyField(prop_title);
+        EditorGUILayout.PropertyField(prop_baseDamage);
+        EditorGUILayout.PropertyField(prop_color);
+        EditorGUILayout.PropertyField(prop_rarity); //TO DO Unique price
+        EditorGUILayout.PropertyField(prop_tag);
+        EditorGUILayout.PropertyField(prop_skills);
+        serializedObject.ApplyModifiedProperties();
+
+        if (GUILayout.Button("Create Config"))
+        {
+            TileConfig instance = ScriptableObject.CreateInstance<TileConfig>();
+            Type script_Type = Type.GetType(scriptName + ", Assembly-CSharp");
+            instance._configInfo = (TileInfo)Activator.CreateInstance(script_Type);
+
+            instance._configInfo.tileColor = prop_color.colorValue;
+            instance._configInfo.Title = prop_title.stringValue;
+            instance._configInfo.BaseDamage = prop_baseDamage.floatValue;
+            instance._configInfo.rarity = (Rarity)prop_rarity.enumValueIndex;
+            instance._configInfo.tileTags = new TileTags[] { (TileTags)prop_tag.enumValueIndex };
+            instance._configInfo.genericSkills = new List<GenericSkills>(){ (GenericSkills)prop_skills.enumValueIndex };
+
+            AssetDatabase.CreateAsset(instance, configPath);
+            AssetDatabase.SaveAssets();
+
+            Selection.activeObject = instance;
+        }
+    }
+
+    string GetEmptyTileProfileContent(string scriptName)
+    {
+        return $"using UnityEngine;\n" +
+            "using System.Collections;\n" +
+            "using static StringTools;\n" +
+            $"public class {scriptName} : TileInfo\n" +
+            "{\n" +
+            "   //public override IEnumerator OnPlacedInBoard() { yield return base.OnPlacedInBoard(); }\n" +
+            "   //public override IEnumerator OnRemovedFromBoard() { yield return base.OnRemovedFromBoard(); }\n" +
+            "   //public override IEnumerator OnPlayerLanded() { yield return base.OnPlayerLanded(); }\n" +
+            "   //public override IEnumerator OnPlayerStepped() { yield return base.OnPlayerStepped(); }\n" +
+            "   public override string GetTooltipText() { return null; }\n" +
+            "   public override TileInfo GetCopy()\r\n    " +
+            "{\r\n        " +
+            $"{scriptName} newInfo = ({scriptName})CopyBaseStatsIntoOther(new {scriptName}());\r\n" +
+            "return newInfo;\r\n    }" +
+            "}";
+    }
+    /*
     void CreateTileProfile()
     {
+        
         bool showCreateScriptButton = true, showCreateInstanceButton = true;
         bool showDeleteTile = false;
 
@@ -321,20 +427,7 @@ public class ProfilesCreator_Editor : Editor
     }
 
 
-    string GetEmptyTileProfileContent(string scriptName)
-    {
-        return $"using UnityEngine;\n" +
-            "using System.Collections;\n" +
-            "using static StringTools;\n" +
-            $"public class {scriptName} : Tile_Profile\n" +
-            "{\n" +
-            "   //public override IEnumerator OnPlacedInBoard() { yield return base.OnPlacedInBoard(); }\n" +
-            "   //public override IEnumerator OnRemovedFromBoard() { yield return base.OnRemovedFromBoard(); }\n" +
-            "   //public override IEnumerator OnPlayerLanded() { yield return base.OnPlayerLanded(); }\n" +
-            "   //public override IEnumerator OnPlayerStepped() { yield return base.OnPlayerStepped(); }\n" +
-            "   //public override string GetTooltipText() { }\n" +
-            "}";
-    }
+   
     string GetEmptyToyProfileContent(string scriptName)
     {
         return $"using UnityEngine;\n" +

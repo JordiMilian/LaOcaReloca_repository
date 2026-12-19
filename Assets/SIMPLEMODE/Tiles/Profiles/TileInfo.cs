@@ -29,7 +29,8 @@ public abstract class TileInfo
     public string DescriptionPreview => GetGenericSkillsText() + GetTooltipText();
     public void SetStepsToCross(int newSteps)
     {
-        StepsToCross = newSteps; remainingSteps = newSteps;
+        StepsToCross = newSteps; 
+        restartRemainingSteps();
         if(newSteps == 1) { tileSize = TileSize.Medium; }
         else if(newSteps > 1) { tileSize = TileSize.Big; }
         else {  tileSize = TileSize.Small; }
@@ -54,7 +55,7 @@ public abstract class TileInfo
     }
     public virtual IEnumerator OnPlayerLanded()
     {
-        if (genericSkills.Contains(GenericSkills.ExtraDiceroll)) { GameController.SetRemainingRolls(GameController.RollsRemaining +1); }
+        if (genericSkills.Contains(GenericSkills.FreeDiceRollOnLanded)) { GameController.SetRemainingRolls(GameController.RollsRemaining +1); }
         yield break;
 
     }
@@ -66,16 +67,21 @@ public abstract class TileInfo
         {
             GameController.AddMoney(1);
         }
-        if (genericSkills.Contains(GenericSkills.Fragile))
+        if (genericSkills.Contains(GenericSkills.Fragile) || genericSkills.Contains(GenericSkills.Disposable))
         {
             yield return BoardController.C_RemoveTile(_Controller.indexInBoard);
         }
     }
     public virtual void OnSteppedOut()
     {
-        remainingSteps = StepsToCross;
+        restartRemainingSteps();
     }
-    public virtual IEnumerator OnPlacedInBoard() { remainingSteps = StepsToCross ; EnableExtraLogic(); yield break; }
+    void restartRemainingSteps()
+    {
+        if (genericSkills.Contains(GenericSkills.Disposable)) { remainingSteps = 0; }
+        else { remainingSteps = StepsToCross; }
+    }
+    public virtual IEnumerator OnPlacedInBoard() { restartRemainingSteps(); EnableExtraLogic(); yield break; }
     public virtual IEnumerator OnRemovedFromBoard() { DisableExtraLogic(); yield break; }
     public virtual void EnableExtraLogic() { }
     public virtual void DisableExtraLogic() { }
@@ -86,13 +92,11 @@ public abstract class TileInfo
         List<string> skillStrings = new();
 
         string stepsString = "";
-        if (StepsToCross == 0) { stepsString = "0 steps"; }
+        if (StepsToCross == 0 && !genericSkills.Contains(GenericSkills.Disposable)) { stepsString = "Free step"; }
         else if (StepsToCross > 1) { stepsString = $"{StepsToCross} steps"; }
         if(stepsString.Length > 0) { skillStrings.Add(CustomSkill(stepsString)); }
         
         foreach (GenericSkills skill in genericSkills) { skillStrings.Add(CustomSkill(skill.ToString())); }
-
-        if (tileTags.Contains(TileTags.Token)) { skillStrings.Add(CustomSkill("Token")); }
 
         string finalString = "";
         for (int i = 0; i < skillStrings.Count; i++)
@@ -125,7 +129,7 @@ public abstract class TileInfo
     //Separated the logic of modifying in case we want to Override the logic and not the visuals
     //DO NOT CALL THESE FROM THE TILE LOGIC, THIS IS FOR OVERRIDING ONLY (Look at Tile_Creatine for a good examples)
     //IF YOU WANT TO MULTIPLY DAMAGE CALL IT FROM Tile.MultiplyBaseDamage()
-    public virtual float AddBaseDamage(float addedDamage)
+    public virtual float IncreaseBaseDamage(float addedDamage)
     {
         _Controller.SetBaseDamage(BaseDamage + addedDamage);
         return addedDamage;

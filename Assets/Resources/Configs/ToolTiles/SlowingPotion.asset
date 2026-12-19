@@ -26,10 +26,10 @@ MonoBehaviour:
         Title: SLOWING POTION
         tileColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
         rarity: 3
-        tileSize: 1
+        tileSize: 0
         uniquePrice: 0
         tileTags: 
-        genericSkills: 00000000
+        genericSkills: 06000000
         _Controller: {fileID: 0}
         StepsToCross: 0
         remainingSteps: 1

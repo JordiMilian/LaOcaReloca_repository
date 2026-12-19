@@ -42,7 +42,7 @@ public class Encounter_RollInRange : MonoBehaviour, IEncounter
                 for (int i = 0; i < tilesAffectedOnWin; i++)
                 {
                     TileController randomTile = MathJ.GetRandomTileInBoard(null, false, true, false);
-                    randomTile.AddBaseDamage(AddedDamageOnWin);
+                    randomTile.C_IncreaseBaseDamage(AddedDamageOnWin);
                 }
             }
             else
@@ -50,7 +50,7 @@ public class Encounter_RollInRange : MonoBehaviour, IEncounter
                 for (int i = 0; i < tilesAffectedOnLost; i++)
                 {
                     TileController randomTile = MathJ.GetRandomTileInBoard(null, false, true, false);
-                    yield return randomTile.RemoveBaseDamage(RemoveDamageOnLost);
+                    yield return randomTile.C_RemoveBaseDamage(RemoveDamageOnLost);
                 }
             }
             yield return new WaitForSeconds(1f);

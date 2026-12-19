@@ -16,7 +16,7 @@ public class Tile_JealousOca : Tile_Oca
     {
         if (landedTile._Info.tileTags.Contains(TileTags.Oca) && landedTile != _Controller)
         {
-            yield return _Controller.AddBaseDamage(landedTile.GetBaseDamage());
+            yield return _Controller.C_IncreaseBaseDamage(landedTile.GetBaseDamage());
             yield break;
         }   
     }

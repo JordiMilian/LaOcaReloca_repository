@@ -77,7 +77,7 @@ public class TileSharedVisuals : MonoBehaviour
 
         IEnumerator shakeDelay(float time)
         {
-            yield return new WaitForSeconds(time);
+            yield return new WaitForSeconds(time*GameController_Simple.TweeningScale);
             transform.rotation = Quaternion.identity;
         }
     }
@@ -113,7 +113,7 @@ public class TileSharedVisuals : MonoBehaviour
             Append(messageDisplay.rectTransform.DOScale(0, 0.2f * durationMultiplier));
         float waitTime = .6f * durationMultiplier;
         if(messageType == TileMessageType.DealDamage) { waitTime /= 2; }
-        yield return new WaitForSeconds(waitTime);
+        yield return new WaitForSeconds(waitTime* GameController_Simple.TweeningScale);
     }
     #endregion
 

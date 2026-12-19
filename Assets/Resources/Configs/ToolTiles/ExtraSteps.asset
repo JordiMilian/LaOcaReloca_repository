@@ -10,31 +10,27 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 95b71f8b7b9baf745a221bd76998692b, type: 3}
-  m_Name: RacoonGang
+  m_Name: ExtraSteps
   m_EditorClassIdentifier: 
   _configInfo:
-    rid: 6814824918158934019
-  _texture: {fileID: 2800000, guid: 031e267e9c37e5243bae8fa6281a7b7e, type: 3}
+    rid: 299175062993109058
+  _texture: {fileID: 2800000, guid: 3b7436d229e6ba545a7a4cc76896ed7c, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 6814824918158934019
-      type: {class: Tile_RacoonGang, ns: , asm: Assembly-CSharp}
+    - rid: 299175062993109058
+      type: {class: TIle_ExtraSteps, ns: , asm: Assembly-CSharp}
       data:
         _configId: 
         BaseDamage: 10
-        Title: RACOON GANG
+        Title: EXTRA STEPS
         tileColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-        tileTexture: {fileID: 2800000, guid: 031e267e9c37e5243bae8fa6281a7b7e, type: 3}
-        rarity: 3
+        rarity: 2
         tileSize: 1
         uniquePrice: 0
-        tileTags: 00000000
+        tileTags: 
         genericSkills: 
         _Controller: {fileID: 0}
         StepsToCross: 1
         remainingSteps: 1
-        AmountToTake: 1
-        dmgPerMoney: 15
-        racoonsToCreate: 3
-        racoonToken_Config: {fileID: 11400000, guid: 82efdc10339c6474b9d7f67cb9c9f498, type: 2}
+        extraStepsOnCrossed: 2

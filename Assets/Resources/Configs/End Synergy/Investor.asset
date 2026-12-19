@@ -25,7 +25,6 @@ MonoBehaviour:
         BaseDamage: 15
         Title: INVESTOR
         tileColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-        tileTexture: {fileID: 2800000, guid: 746023d1529a8ac41bc144d7726c5ce1, type: 3}
         rarity: 2
         tileSize: 1
         uniquePrice: 0
@@ -34,5 +33,5 @@ MonoBehaviour:
         _Controller: {fileID: 0}
         StepsToCross: 1
         remainingSteps: 1
-        damageToAdd: 10
+        multiplierOnCrossed: 1.1
         multiplierOnLanded: 1.5

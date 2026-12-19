@@ -10,6 +10,7 @@ public abstract class Encounter_Boss : Encounter
     CamerasManager cameras;
     public float MaxHp;
     public int MoneyReward;
+    [SerializeField] float HealthMultiplier;
 
     //Per ara ho farem aixi que es mes facil.
     //Si en algun moment algun boss requereix alguna entrada diferent (passa algo durant la entrad whatever),
@@ -18,7 +19,7 @@ public abstract class Encounter_Boss : Encounter
     { }
     public virtual void DeactivateSpecialBossEffect() 
     { }
-    public abstract float GetBossHealth(float baseHP);
+    public float GetBossHealth(float baseHP) { return baseHP * HealthMultiplier; }
     public override IEnumerator OnEncounterEnter()
     {
         yield return base.OnEncounterEnter();

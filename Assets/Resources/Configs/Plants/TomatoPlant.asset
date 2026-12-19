@@ -25,7 +25,6 @@ MonoBehaviour:
         BaseDamage: 5
         Title: TOMATO PLANT
         tileColor: {r: 0.35686275, g: 0.54901963, b: 0, a: 1}
-        tileTexture: {fileID: 2800000, guid: 1fcc4e6c1e8e5964f976ef2fa066a83b, type: 3}
         rarity: 1
         tileSize: 1
         uniquePrice: 0
@@ -34,5 +33,5 @@ MonoBehaviour:
         _Controller: {fileID: 0}
         StepsToCross: 1
         remainingSteps: 1
-        baseGrowth: 1
+        baseGrowth: 10
         tomatoProfile: {fileID: 11400000, guid: cb3252d83cc4a034281d50428bceaa2a, type: 2}

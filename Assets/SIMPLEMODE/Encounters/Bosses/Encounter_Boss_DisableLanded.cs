@@ -24,10 +24,6 @@ public class Encounter_Boss_DisableLanded : Encounter_Boss
         base.DeactivateSpecialBossEffect();
         gameController.OnFinishedRoll_CardEffects.RemoveEffect(C_DisableLandedTile);
     }
-    public override float GetBossHealth(float baseHP)
-    {
-        return baseHP * 1.5f;
-    }
 
     public override string GetTooltipDescription()
     {

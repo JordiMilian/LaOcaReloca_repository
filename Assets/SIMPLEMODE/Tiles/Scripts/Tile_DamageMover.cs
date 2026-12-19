@@ -12,8 +12,8 @@ public class Tile_DamageMover : TileInfo
         {
             TileController tileForward = BoardController.TilesList[_Controller.indexInBoard + 1];
             float damageBehind = tileBehind.GetBaseDamage();
-            yield return tileBehind.RemoveBaseDamage(damageBehind);
-            yield return tileForward.AddBaseDamage(damageBehind);
+            yield return tileBehind.C_RemoveBaseDamage(damageBehind);
+            yield return tileForward.C_IncreaseBaseDamage(damageBehind);
             yield return new WaitForSeconds(0.3f);
         }
     }

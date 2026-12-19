@@ -459,7 +459,7 @@ public class Board_Controller_simple : MonoBehaviour
     #region PLAYER VISUALS
     public IEnumerator V_StepPlayerToNewPos()//step the player to new pos
     {
-        const float duration = 0.25f;
+        float duration = 0.25f * GameController_Simple.TweeningScale;
         Vector3 newPos = TilesList[PlayerIndex].TfData.center;
 
         float jumpHeight = .5f;
@@ -469,7 +469,7 @@ public class Board_Controller_simple : MonoBehaviour
                     newPos,
                     jumpHeight,
                     1,
-                    duration
+                    duration 
                     ));
 
                 ;
@@ -477,7 +477,7 @@ public class Board_Controller_simple : MonoBehaviour
     }
     public IEnumerator V_JumpPlayerToNewPos()
     {
-        const float duration = .5f;
+         float duration = .5f * GameController_Simple.TweeningScale;
         Vector3 newPos = TilesList[PlayerIndex].TfData.center;
 
         float jumpHeight = 1;

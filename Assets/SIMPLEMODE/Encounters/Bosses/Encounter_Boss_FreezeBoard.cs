@@ -50,10 +50,6 @@ public class Encounter_Boss_FreezeBoard : Encounter_Boss
         }
         frozenTiles.Clear();
     }
-    public override float GetBossHealth(float baseHP)
-    {
-        return baseHP * 2;
-    }
 
     public override string GetTooltipDescription()
     {

@@ -17,7 +17,7 @@ public class Toy_Ladybug : Toy_Info
 
         TileController randomTile = MathJ.GetRandomTileInBoard(null, false, true);
 
-        yield return randomTile.AddBaseDamage(lastRolledvalue);
+        yield return randomTile.C_IncreaseBaseDamage(lastRolledvalue);
 
         yield return new WaitForSeconds(0.25f);
     }

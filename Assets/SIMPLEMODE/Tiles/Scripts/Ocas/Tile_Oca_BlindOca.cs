@@ -32,7 +32,6 @@ public class Tile_Oca_BlindOca : Tile_Oca
         
 
         yield return BoardController.L_JumpPlayerTo(boardOcas[randomIndex].indexInBoard, false);
-        GameController.SetRemainingRolls(GameController.RollsRemaining + 1);
 
     }
     public List<TileController> GetAllOcaTiles()

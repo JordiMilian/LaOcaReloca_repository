@@ -10,6 +10,7 @@ public abstract class BuyablesGroup : ScriptableObject
     {
         if(Application.isPlaying)
         {
+            Debug.Log("validated BG");
             GameController_Simple.Instance.shopController.UpdateBuyablesChangePercent();
         }
         

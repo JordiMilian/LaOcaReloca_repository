@@ -41,12 +41,12 @@ public enum Rarity
 }
 public enum TileTags
 {
-    NoTag, Empty, Oca, Rat, Token, Curse,
+    NoTag, Empty, Oca, Rat, Curse, Token,
     Plant, Food
 }
 public enum GenericSkills
 {
-   Fragile, Unmovable, ExtraDiceroll, Golden, DisabledDmg_temporal, DisabledLogic_temporal
+   Fragile, Unmovable, FreeDiceRollOnLanded, Golden, DisabledDmg_temporal, DisabledLogic_temporal, Disposable
 }
 public enum TileSize
 {

@@ -39,5 +39,5 @@ public class Tile_Bridge : TileInfo
         
     }
    //public override IEnumerator OnPlayerStepped() { yield return base.OnPlayerStepped(); }
-   public override string GetTooltipText() { return $"{StringTools.OnEnterInBoard} Creates a copy of itself.\n{OnLanded} Jump to the other Bridge."; }
+   public override string GetTooltipText() { return $"{StringTools.OnEnterInBoard} Spawn another BRIDGE.\n{OnLanded} Jump to the other BRIDGE."; }
 }

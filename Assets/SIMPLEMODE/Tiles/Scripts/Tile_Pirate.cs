@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections;
-[CreateAssetMenu(menuName = "TileProfile/Money/Pirate", fileName = "Tile_Pirate")]
 public class Tile_Pirate : TileInfo
 {
     //public override void OnPlacedInBoard() { base.OnPlacedInBoard(); }

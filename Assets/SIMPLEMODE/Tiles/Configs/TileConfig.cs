@@ -12,6 +12,8 @@ public class TileConfig : ScriptableObject
     public TileInfo _configInfo;
     public Texture _texture;
 
+    public TileConfig() { }
+
 #if UNITY_EDITOR
     //On validate, move this profile to the proper groups according to tags and rarity
     

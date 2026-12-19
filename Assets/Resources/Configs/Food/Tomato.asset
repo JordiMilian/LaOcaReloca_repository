@@ -22,20 +22,17 @@ MonoBehaviour:
       type: {class: Tile_Tomato, ns: , asm: Assembly-CSharp}
       data:
         _configId: 
-        BaseDamage: 3
-        Title: TOMATO
+        BaseDamage: 0
+        Title: TOMATO TOKEN
         tileColor: {r: 0.7735849, g: 0.28833666, b: 0, a: 1}
-        tileTexture: {fileID: 2800000, guid: 6efa6b3067bf43c4abcb306c73261685, type: 3}
         rarity: 0
-        tileSize: 1
+        tileSize: 0
         uniquePrice: 0
-        tileTags: 07000000
-        genericSkills: 
+        tileTags: 05000000
+        genericSkills: 06000000
         _Controller: {fileID: 0}
-        StepsToCross: 1
+        StepsToCross: 0
         remainingSteps: 1
-        currentRot: 0
-        baseRot: 5
-        moneyOnEaten: 10
+        moneyOnEaten: 2
         moneyOnRotten: 1
         chanceToSpawnPlant: 0

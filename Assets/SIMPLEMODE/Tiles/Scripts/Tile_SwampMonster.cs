@@ -42,7 +42,7 @@ public class Tile_SwampMonster : TileInfo
     }
    public override IEnumerator OnPlayerStepped() 
    { 
-        yield return _Controller.AddBaseDamage(DamageAddedOnCross);
+        yield return _Controller.C_IncreaseBaseDamage(DamageAddedOnCross);
         yield return base.OnPlayerStepped();
     }
    public override string GetTooltipText() { return $"{OnEnterInBoard} Spawn 2 SWAMPS around \n {OnCrossed} Increase {MathJ.AddDamage(DamageAddedOnCross)} this tile"; }

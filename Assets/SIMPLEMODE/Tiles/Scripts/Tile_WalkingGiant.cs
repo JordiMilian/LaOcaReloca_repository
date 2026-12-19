@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using static StringTools;
+using System.Linq;
 public class Tile_WalkingGiant : TileInfo
 {
     [SerializeField] float addedDamageOnStepped = 25;
@@ -10,15 +11,15 @@ public class Tile_WalkingGiant : TileInfo
     }
     IEnumerator OnCrossedTile(TileController tile)
     {
-        if(Mathf.Approximately(tile.GetBaseDamage(),0))
+        if (tile._Info.genericSkills.Contains(GenericSkills.Disposable))
         {
-            yield return _Controller.AddBaseDamage(addedDamageOnStepped);
+            yield return _Controller.C_IncreaseBaseDamage(addedDamageOnStepped);
             tileMovement.shakeTile(Intensity.mid);
-            yield return new WaitForSeconds(0.3f);
+            yield return new WaitForSeconds(0.3f * GameController.AnimationTimeScale);
         }
     }
    public override void DisableExtraLogic() { GameController.OnCrossed_CardEffects.RemoveEffect(OnCrossedTile); }
    //public override IEnumerator OnPlayerLanded() { yield return base.OnPlayerLanded(); }
    //public override IEnumerator OnPlayerStepped() { yield return base.OnPlayerStepped(); }
-   public override string GetTooltipText() { return $"{OnCustomMessaje("WHEN CROSSED A TILE WITH 0 DMG")} Increase {StringTools.AddDamageString(addedDamageOnStepped)} this Tile"; }
+   public override string GetTooltipText() { return $"{OnCustomMessaje("ON CROSSED A DISPOSABLE TILE")} Increase this tile {StringTools.AddDamageString(addedDamageOnStepped)}"; }
 }

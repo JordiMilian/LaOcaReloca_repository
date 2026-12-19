@@ -6,7 +6,7 @@ using UnityEngine;
 public class ProfileGroups_Registry : ScriptableObject
 {
     [SerializeField] ProfilesGroup Common, Rare, Legendary, Unique, Deprecated, None;
-    [SerializeField] ProfilesGroup Curse, Tokens, Food;
+    [SerializeField] ProfilesGroup Curse, Tokens, Food, Ocas;
     [SerializeField] ProfilesGroup Rest, All;
 
     public List<ProfilesGroup> GetProfileGroups(TileInfo profile)
@@ -31,6 +31,7 @@ public class ProfileGroups_Registry : ScriptableObject
                 case TileTags.Token: groups.Add(Tokens);break;
                 case TileTags.Curse: groups.Add(Curse);break;
                 case TileTags.Food: groups.Add(Food);break;
+                case TileTags.Oca: groups.Add(Ocas);break;
                 default: continue;
             }
         }

@@ -15,7 +15,7 @@ public class Tile_BloomingEmpty : TileInfo
         {
             if(tile._Info.tileTags.Contains(TileTags.Empty))
             {
-                yield return tile.AddBaseDamage(addedDamageToEmptyTiles);
+                yield return tile.C_IncreaseBaseDamage(addedDamageToEmptyTiles);
                 yield return new WaitForSeconds(0.1f);
             }
         }
@@ -27,14 +27,14 @@ public class Tile_BloomingEmpty : TileInfo
 
         if(randomEmpty != null)
         {
-            yield return randomEmpty.AddBaseDamage(addedDamageToEmptyTiles);
+            yield return randomEmpty.C_IncreaseBaseDamage(addedDamageToEmptyTiles);
         }
 
         yield return base.OnPlayerStepped();
     }
     public override string GetTooltipText()
     {
-        return $"{OnLanded} Add {MathJ.AddDamage(addedDamageToEmptyTiles)} to ALL EMPTY TILES \n{OnCrossed} Add {MathJ.AddDamage(addedDamageToEmptyTiles)} to a RANDOM EMPTY TILE";
+        return $"{OnLanded} Increase by {MathJ.AddDamage(addedDamageToEmptyTiles)} ALL EMPTY TILES \n{OnCrossed} Increase by {MathJ.AddDamage(addedDamageToEmptyTiles)} 1 RANDOM EMPTY TILE";
     }
 
     public override TileInfo GetCopy()

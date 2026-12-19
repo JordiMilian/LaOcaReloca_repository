@@ -10,28 +10,30 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 95b71f8b7b9baf745a221bd76998692b, type: 3}
-  m_Name: RacoonToken
+  m_Name: GoldenIdol2
   m_EditorClassIdentifier: 
   _configInfo:
-    rid: 6814824918158934018
-  _texture: {fileID: 2800000, guid: fce78393694e5b64fbceca2dc329bf8d, type: 3}
+    rid: 299175026339610695
+  _texture: {fileID: 2800000, guid: 2bb0cadd6161e504b937061961b8bcbc, type: 3}
   references:
     version: 2
     RefIds:
-    - rid: 6814824918158934018
-      type: {class: Tile_RacoonToken, ns: , asm: Assembly-CSharp}
+    - rid: 299175026339610695
+      type: {class: Tile_GoldenIdol, ns: , asm: Assembly-CSharp}
       data:
         _configId: 
         BaseDamage: 5
-        Title: RACCON
+        Title: GOLDEN IDOL
         tileColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-        tileTexture: {fileID: 2800000, guid: fce78393694e5b64fbceca2dc329bf8d, type: 3}
         rarity: 0
-        tileSize: 0
+        tileSize: 1
         uniquePrice: 0
-        tileTags: 04000000
-        genericSkills: 00000000
+        tileTags: 
+        genericSkills: 
         _Controller: {fileID: 0}
-        StepsToCross: 0
+        StepsToCross: 1
         remainingSteps: 1
-        moneyOnLanded: 2
+        DmgPerRat: 3
+        dmgPerMoney: 15
+        racoonsToCreate: 3
+        racoonToken_Config: {fileID: 11400000, guid: 82efdc10339c6474b9d7f67cb9c9f498, type: 2}

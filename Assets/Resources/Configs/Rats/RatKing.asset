@@ -25,7 +25,6 @@ MonoBehaviour:
         BaseDamage: 10
         Title: RATKING
         tileColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-        tileTexture: {fileID: 2800000, guid: 4c66993b9108b52448ba2c99aefd7c13, type: 3}
         rarity: 2
         tileSize: 1
         uniquePrice: 0
@@ -35,4 +34,4 @@ MonoBehaviour:
         StepsToCross: 1
         remainingSteps: 1
         ratsDamageAdder: 0.5
-        addedAmountOnLanded: 0.3
+        addedAmountOnLanded: 0.25

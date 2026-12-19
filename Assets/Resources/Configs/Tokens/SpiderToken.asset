@@ -22,14 +22,14 @@ MonoBehaviour:
       type: {class: Tile_SpiderToken, ns: , asm: Assembly-CSharp}
       data:
         _configId: 
-        BaseDamage: 10
+        BaseDamage: 5
         Title: SPIDER TOKEN
         tileColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
         rarity: 0
         tileSize: 0
         uniquePrice: 0
-        tileTags: 04000000
-        genericSkills: 00000000
+        tileTags: 05000000
+        genericSkills: 06000000
         _Controller: {fileID: 0}
         StepsToCross: 0
         remainingSteps: 1

@@ -21,6 +21,9 @@ public class GameController_Simple : MonoBehaviour
     public Dices_Controller dicesController;
     public ToysManager toysManager;
 
+    public static float TweeningScale = .7f;
+
+    public float AnimationTimeScale = 1;
 
     //COROUTINE EVENTS
 
@@ -29,6 +32,7 @@ public class GameController_Simple : MonoBehaviour
     public CardEffectsDelegate OnReachedEndTile_CardEffects = new();
     public CardEffectsDelegate<TileController> OnLanded_CardEffects = new(); //Any card effect that triggers when landing on another tile. The regular Onlanded effect of all cards is not concerned with this
     public CardEffectsDelegate<TileController> OnCrossed_CardEffects = new();
+    public CardEffectsDelegate<TileController> OnSteppedDiceRoll_CardEffects = new();
     public CardEffectsDelegate<TileController> OnAddedNewTileToBoard_CardEffect = new();
     public CardEffectsDelegate OnRemovedTileFromBoard_CardEffect = new();
     public CardEffectsDelegate<int> OnAddedMoney_CardEffects = new();
@@ -38,7 +42,7 @@ public class GameController_Simple : MonoBehaviour
 
     public UnityEvent OnKilledEnemy;
     public UnityEvent OnRolledDice; //Usefull to reset effects for each roll of dices
-   
+
     public CardEffectsDelegate OnInsectFly = new(), OnInsectsMoved_CardEffects = new();
 
     public static GameController_Simple Instance;
@@ -49,7 +53,7 @@ public class GameController_Simple : MonoBehaviour
         OnKilledEnemy.AddListener(EnableTemporallyDisabledTiles);
     }
 
-   
+
     private IEnumerator Start()
     {
         UpdateMoneyUI();
@@ -65,7 +69,7 @@ public class GameController_Simple : MonoBehaviour
         ChangeGameState(GameState.EncountersTransition);
 
     }
-    
+
     #region INTERSECTING TILES WITH MOUSE
     [SerializeField] List<TileController> intersecticTiles;
     void GetIntersectingTilesToMouse()
@@ -82,12 +86,12 @@ public class GameController_Simple : MonoBehaviour
             }
         }
     }
-        #endregion
+    #endregion
     #region GAME FLOW
 
     public void ChangeGameState(GameState newState)
     {
-        if(currentStateCoroutine != null)
+        if (currentStateCoroutine != null)
         {
             StopCoroutine(currentStateCoroutine);
             currentStateCoroutine = null;
@@ -137,7 +141,7 @@ public class GameController_Simple : MonoBehaviour
         dicesController.EnableAddExtraRollValueButton();
         toysManager.EnableToysDrag();
         shopController.EnableShop();
-        if(BoardController.PlayerIndex == BoardController.TilesList.Count -1)
+        if (BoardController.PlayerIndex == BoardController.TilesList.Count - 1)
         {
             ChangeGameState(GameState.ReachedEnd);
         }
@@ -159,7 +163,7 @@ public class GameController_Simple : MonoBehaviour
             ChangeGameState(GameState.FreeMode);
             yield break;
         }
-        SetRemainingRolls(RollsRemaining-1);
+        SetRemainingRolls(RollsRemaining - 1);
         yield return dicesController.RollDicesCoroutine();
 
         ChangeGameState(GameState.MovingPlayer);
@@ -176,7 +180,7 @@ public class GameController_Simple : MonoBehaviour
     [SerializeField] float addPitchPerStep;
     [Header("Money to Roll")]
     public int MoneyToRoll = 0;
-    
+
     IEnumerator C_MovingPlayer()
     {
         remainingStepsToTake = dicesController.LastRolledValue;
@@ -194,12 +198,12 @@ public class GameController_Simple : MonoBehaviour
         TileController currentTile = BoardController.GetCurrentPlayerTile();
 
         //Check if we step out of current tile
-        if(currentTile._Info.remainingSteps <= 0)
+        if (currentTile._Info.remainingSteps <= 0)
         {
             currentTile._Info.OnSteppedOut();
             BoardController.PlayerIndex++;
         }
-        while(remainingStepsToTake > 0)
+        while (remainingStepsToTake > 0)
         {
             //Get tile
             currentTile = BoardController.GetCurrentPlayerTile();
@@ -210,6 +214,7 @@ public class GameController_Simple : MonoBehaviour
 
             //stepping logic
             yield return currentTile.OnPlayerStepped();
+            yield return OnSteppedDiceRoll_CardEffects.C_ActivateEffects(currentTile);
             if (!isLandingIteration) { yield return currentTile.OnTileFinished(); }
 
             //remove step if necessary
@@ -231,12 +236,12 @@ public class GameController_Simple : MonoBehaviour
 
         yield return OnLanded_CardEffects.C_ActivateEffects(currentTile);
         yield return BoardController.L_LandPlayerInCurrentPos();
-        
-        yield return DealTotalDamage();
+
+        yield return C_DealAcumulatedDamage();
 
         yield return OnFinishedRoll_CardEffects.C_ActivateEffects();
-        if(RollsRemaining <= 0) { ChangeGameState(GameState.PlayerDied); }
-        else { ChangeGameState(GameState.FreeMode); }  
+        if (RollsRemaining <= 0) { ChangeGameState(GameState.PlayerDied); }
+        else { ChangeGameState(GameState.FreeMode); }
     }
     public void ChangeStateToRollingDice()
     {
@@ -246,9 +251,9 @@ public class GameController_Simple : MonoBehaviour
     #region REACHED END
     IEnumerator OnReachedEnd_Coroutine()
     {
-        yield return new WaitForSeconds(0.5f); 
-        yield return DealTotalDamage();
-        yield return BoardController.L_JumpPlayerTo(0,false);
+        yield return new WaitForSeconds(0.5f);
+        yield return C_DealAcumulatedDamage();
+        yield return BoardController.L_JumpPlayerTo(0, false);
 
         ChangeGameState(GameState.FreeMode);
     }
@@ -264,21 +269,21 @@ public class GameController_Simple : MonoBehaviour
     int enemiesEncountered = 0;
     [SerializeField] GameObject encounter_BasicCombat, encounter_end;
     [SerializeField] List<GameObject> encountners_specialNonCombat, encounters_bossCombat;
-    float chance_nextCombatEncounter = 1, chance_nextCombatEncounter_Boss= 0;
+    float chance_nextCombatEncounter = 1, chance_nextCombatEncounter_Boss = 0;
     GameObject GetNextEncounter()
     {
         if (encounters_bossCombat.Count == 0) return encounter_end; //placeholder??, Next encounter is END (defeated all bosses) 
         float random_nextEncounterCombat = Random.Range(0f, 1f);
-        if(random_nextEncounterCombat <= chance_nextCombatEncounter) //Next encounter IS combat
+        if (random_nextEncounterCombat <= chance_nextCombatEncounter) //Next encounter IS combat
         {
             chance_nextCombatEncounter -= 0.25f;
             float random_nextCombatBoss = Random.Range(0f, 1f);
-            if(random_nextCombatBoss <= chance_nextCombatEncounter_Boss) //Next encounter IS BOSS
+            if (random_nextCombatBoss <= chance_nextCombatEncounter_Boss) //Next encounter IS BOSS
             {
                 chance_nextCombatEncounter_Boss = 0;
                 chance_nextCombatEncounter = 0;
 
-                if(encounters_bossCombat.Count == 0) { return encounter_BasicCombat; }
+                if (encounters_bossCombat.Count == 0) { return encounter_BasicCombat; }
                 int randomIndex;
                 Encounter randomBoss;
                 int attempts = 0;
@@ -287,17 +292,17 @@ public class GameController_Simple : MonoBehaviour
                     randomIndex = Random.Range(0, encounters_bossCombat.Count);
                     randomBoss = encounters_bossCombat[randomIndex].GetComponent<Encounter>();
                     attempts++;
-                    if(attempts > 10) { return encounter_BasicCombat; }
+                    if (attempts > 10) { return encounter_BasicCombat; }
                 }
                 while (randomBoss.MeetsRequirementsToSpawn() == false);
 
                 GameObject boss = encounters_bossCombat[randomIndex];
                 encounters_bossCombat.RemoveAt(randomIndex);
                 return boss;
-               
+
             }
             else //Next encounter is BASIC
-            { 
+            {
                 chance_nextCombatEncounter_Boss += 0.2f;
                 return encounter_BasicCombat;
             }
@@ -308,7 +313,7 @@ public class GameController_Simple : MonoBehaviour
 
             int randomIndex;
             Encounter randomEncounter;
-            int attempts = 0;  
+            int attempts = 0;
             do
             {
                 randomIndex = Random.Range(0, encountners_specialNonCombat.Count);
@@ -352,7 +357,7 @@ public class GameController_Simple : MonoBehaviour
         }
         else { HideHealthUI(); }
 
-            yield return currentEncounter.OnEncounterEnter();
+        yield return currentEncounter.OnEncounterEnter();
     }
     #endregion
     #region PLACE AND MOVE TILES
@@ -364,7 +369,7 @@ public class GameController_Simple : MonoBehaviour
     public void UnselectCurrentTile() { SelectedTile = null; }
     public bool CanPlaceTile()
     {
-        if(intersecticTiles.Count <= 1) { return false; }
+        if (intersecticTiles.Count <= 1) { return false; }
 
         TileController tileBelow = null;
         foreach (TileController tile in intersecticTiles)
@@ -374,16 +379,16 @@ public class GameController_Simple : MonoBehaviour
             break;
         }
 
-        if(tileBelow.tileState != TileState.InBoard) { return false; }
+        if (tileBelow.tileState != TileState.InBoard) { return false; }
         if (!tileBelow.canBeMoved) { return false; }
         if (tileBelow.isBehindPlayer && SelectedTile.tileState == TileState.InBoard) { return false; }
-        if(SelectedTile.tileState == TileState.InShop)
+        if (SelectedTile.tileState == TileState.InShop)
         {
             ShopItem_Controller shopItem = shopController.GetShopItem(SelectedTile);
             if (!CanPurchase(shopItem.buyable.GetBuyingPrice())) { return false; }
         }
-       
-        if(tileBelow._Info is Tile_End || tileBelow._Info is Tile_Start) { return false; }
+
+        if (tileBelow._Info is Tile_End || tileBelow._Info is Tile_Start) { return false; }
         return true;
     }
     public void PlaceTile() //Called from TileMovement OnMouseUp //Aixo es un cacao de Indices que deu s'apiadi de mi
@@ -391,7 +396,7 @@ public class GameController_Simple : MonoBehaviour
         TileController tileInBoard = null;
         foreach (TileController tile in intersecticTiles) //Search for the tile in board
         {
-            if(tile == SelectedTile) { continue; }
+            if (tile == SelectedTile) { continue; }
             tileInBoard = tile;
             break;
         }
@@ -409,14 +414,14 @@ public class GameController_Simple : MonoBehaviour
         {
             PlaceTileFromShopToBoard(indexToPlace, SelectedTile); //The price check is done in the CanPlace()
         }
-        if(SelectedTile.tileState == TileState.FreePick && tileInBoard.tileState == TileState.InBoard)
+        if (SelectedTile.tileState == TileState.FreePick && tileInBoard.tileState == TileState.InBoard)
         {
             StartCoroutine(BoardController.C_AddNewTile(SelectedTile, indexToPlace));
             Debug.Log("Placing FreePick tile into board");
         }
-        if(SelectedTile.tileState == TileState.InBoard)
+        if (SelectedTile.tileState == TileState.InBoard)
         {
-            BoardController.MoveTileInBoard(SelectedTile.indexInBoard, indexToPlace-1);
+            BoardController.MoveTileInBoard(SelectedTile.indexInBoard, indexToPlace - 1);
             //MoveTilesInBoard(SelectedTile.indexInBoard, tileInBoard.indexInBoard);
         }
 
@@ -448,7 +453,7 @@ public class GameController_Simple : MonoBehaviour
     {
         RemoveMoney(SelectedTile.GetBuyingPrice());
         //BoardController.ReplaceTileInBoard(tileInBoard, boughtTile);
-        StartCoroutine( BoardController.C_AddNewTile(boughtTile, index));
+        StartCoroutine(BoardController.C_AddNewTile(boughtTile, index));
         ShopItem_Controller boughtItem = shopController.GetShopItem(SelectedTile);
         boughtItem.RemoveItem();
 
@@ -459,7 +464,7 @@ public class GameController_Simple : MonoBehaviour
     [Header("Enemy HP")]
     [SerializeField] float AcumulatedDamage;
 
-    [SerializeField] float Enemy_MaxHP;
+    public float Enemy_MaxHP { get; private set; }
     [SerializeField] float Enemy_CurrentHP;
     [SerializeField] TextMeshProUGUI TMP_AcumulatedDamage;
     [SerializeField] GameObject GO_Healthbar_Root;
@@ -476,17 +481,25 @@ public class GameController_Simple : MonoBehaviour
         yield return new WaitForSeconds(shakeDuration);
     }
     public float GetCurrentAcumulatedDamage() { return AcumulatedDamage; }
-    IEnumerator DealTotalDamage() 
+    IEnumerator C_DealAcumulatedDamage()
     {
         float totalDamage = AcumulatedDamage + currentPoison;
-        Enemy_CurrentHP -= totalDamage;
-        Enemy_CurrentHP = Mathf.Clamp(Enemy_CurrentHP, 0, Enemy_MaxHP);
         AcumulatedDamage = 0;
-
         TMP_AcumulatedDamage.text = $"<color=red>{MathJ.FloatToString(totalDamage, 1)}";
+        HealPoisonOnEndRoll();
+
+        yield return C_DealDamage(totalDamage);
+
+    }
+
+    public IEnumerator C_DealDamage(float amount)
+    {
+        Enemy_CurrentHP -= amount;
+        Enemy_CurrentHP = Mathf.Clamp(Enemy_CurrentHP, 0, Enemy_MaxHP);
+
         UpdateEnemyHPBar();
 
-        float shakeDuration = .5f ;
+        float shakeDuration = .5f;
         Sequence shakeSequence = DOTween.Sequence();
 
         shakeSequence.Append(TMP_AcumulatedDamage.rectTransform.DOShakeRotation(shakeDuration, 30));
@@ -494,14 +507,13 @@ public class GameController_Simple : MonoBehaviour
         shakeSequence.Append(TMP_AcumulatedDamage.rectTransform.DOScale(1f, shakeDuration / 2));
 
         yield return new WaitForSeconds(shakeDuration);
-        
-        HealPoisonOnEndRoll();
 
-        if (Mathf.Approximately( Enemy_CurrentHP,0))
+        if (Mathf.Approximately(Enemy_CurrentHP, 0))
         {
             RemoveAllPoison();
             ChangeGameState(GameState.EncountersTransition);
         }
+
     }
     void UpdateAcumulatedDamageDisplay()
     {
@@ -510,7 +522,7 @@ public class GameController_Simple : MonoBehaviour
         {
             TMP_AcumulatedDamage.text += $" <color=green>+ {MathJ.FloatToString(currentPoison, 1)}";
         }
-        
+
     }
     void UpdateEnemyHPBar()
     {
@@ -535,7 +547,7 @@ public class GameController_Simple : MonoBehaviour
     #endregion
     #region POISON
     [Header("Poison")]
-    [SerializeField] float currentPoison = 0;
+    public float currentPoison{ get; private set;}
     [SerializeField] float amountToHealOnEndRoll = 10;
     public void ApplyPoison(float amount)
     {
@@ -593,7 +605,7 @@ public class GameController_Simple : MonoBehaviour
     #endregion
     #region TILE TO LAND VISUALS
     TileController tileToLand;
-    void UpdateLandingTile()
+   public void UpdateLandingTile()
     {
         returnToNoTileToLandVisuals();
         SetTileToLandVisuals();

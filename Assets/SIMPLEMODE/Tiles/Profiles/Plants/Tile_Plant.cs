@@ -24,7 +24,7 @@ public abstract class Tile_Plant : TileInfo
 
     IEnumerator C_growPlant()
     {
-        yield return _Controller.AddBaseDamage(GetFinalGrowth());
+        yield return _Controller.C_IncreaseBaseDamage(GetFinalGrowth());
         yield break;
     }
     float GetFinalGrowth()

@@ -25,7 +25,6 @@ MonoBehaviour:
         BaseDamage: 10
         Title: BIRDS WATCHER
         tileColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-        tileTexture: {fileID: 2800000, guid: b570de4645fa77c4982bf540619f61c2, type: 3}
         rarity: 2
         tileSize: 1
         uniquePrice: 0
@@ -35,4 +34,4 @@ MonoBehaviour:
         StepsToCross: 1
         remainingSteps: 1
         dmgPerOca: 2
-        dmgOnLandedAdjacentOca: 30
+        dmgOnLandedAdjacentOca: 40

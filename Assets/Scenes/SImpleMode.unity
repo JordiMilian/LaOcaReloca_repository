@@ -2655,13 +2655,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d8d8317201849a46a65af673bd54699, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  assetName: PoisonSpikes
-  folderName: Poison
-  title: POISON SPIKES
+  assetName: fuck
+  folderName: NewFolder
+  title: fucker
   color: {r: 0.5660378, g: 0.5660378, b: 0.5660378, a: 1}
-  baseDamage: 5
+  baseDamage: 69
   rarity: 1
-  tiletag: 0
+  tiletag: 
+  genericSkills: 
   factory: {fileID: 400194872}
   ToyAssetName: Bread
   ToyTitle: TOY TITLE
@@ -8304,6 +8305,7 @@ MonoBehaviour:
   shopController: {fileID: 1757594647}
   dicesController: {fileID: 1386617554}
   toysManager: {fileID: 401242998}
+  AnimationTimeScale: 1
   OnKilledEnemy:
     m_PersistentCalls:
       m_Calls: []
@@ -8317,16 +8319,16 @@ MonoBehaviour:
   MoneyToRoll: 0
   EncountersPrefabs:
   - {fileID: 4828943553788522688, guid: 2e9ffceb9c1faa54ea153ecba0474e2d, type: 3}
+  - {fileID: 4828943553788522688, guid: 2e9ffceb9c1faa54ea153ecba0474e2d, type: 3}
+  - {fileID: 5945102369988258234, guid: aa82d8a12e82ccb49b10e3ccc9cdd04b, type: 3}
+  - {fileID: 4940970433914737342, guid: 9650977b8dd8ea4418a0733b001c99ef, type: 3}
   - {fileID: 4828943553788522688, guid: 4ce6ed2e2df31b64c85e28d64874d8b4, type: 3}
   - {fileID: 3968545100393761173, guid: ebaadbabf9d4d1d4787201a129027f3e, type: 3}
   - {fileID: 3768023283977433165, guid: 709f3b0af1a608747937a6059a839aa3, type: 3}
   - {fileID: 4828943553788522688, guid: 2e9ffceb9c1faa54ea153ecba0474e2d, type: 3}
   - {fileID: 4940970433914737342, guid: 9650977b8dd8ea4418a0733b001c99ef, type: 3}
   - {fileID: 4828943553788522688, guid: a45122e9d578c7b4384b118ac909ef20, type: 3}
-  - {fileID: 4828943553788522688, guid: 2e9ffceb9c1faa54ea153ecba0474e2d, type: 3}
-  - {fileID: 4828943553788522688, guid: 2e9ffceb9c1faa54ea153ecba0474e2d, type: 3}
   - {fileID: 3968545100393761173, guid: f45875c308976734a87bf34965e364a7, type: 3}
-  - {fileID: 4828943553788522688, guid: 2e9ffceb9c1faa54ea153ecba0474e2d, type: 3}
   - {fileID: 4828943553788522688, guid: 2e9ffceb9c1faa54ea153ecba0474e2d, type: 3}
   - {fileID: 4940970433914737342, guid: a9348b92562d9b4418614630df50438c, type: 3}
   - {fileID: 4828943553788522688, guid: 2e9ffceb9c1faa54ea153ecba0474e2d, type: 3}
@@ -8343,21 +8345,23 @@ MonoBehaviour:
   encountners_specialNonCombat:
   - {fileID: 4940970433914737342, guid: a9348b92562d9b4418614630df50438c, type: 3}
   - {fileID: 3768023283977433165, guid: 709f3b0af1a608747937a6059a839aa3, type: 3}
-  - {fileID: 3968545100393761173, guid: ebaadbabf9d4d1d4787201a129027f3e, type: 3}
-  - {fileID: 3968545100393761173, guid: dde646a097c90a541ae1030d9e85f390, type: 3}
   - {fileID: 4940970433914737342, guid: 9650977b8dd8ea4418a0733b001c99ef, type: 3}
+  - {fileID: 5945102369988258234, guid: fe65a225bee9a2143ae05b24448b06a5, type: 3}
+  - {fileID: 5945102369988258234, guid: aa82d8a12e82ccb49b10e3ccc9cdd04b, type: 3}
+  - {fileID: 3968545100393761173, guid: dde646a097c90a541ae1030d9e85f390, type: 3}
+  - {fileID: 3968545100393761173, guid: aaf5a4dda744f3b46a843640e1232c77, type: 3}
+  - {fileID: 5945102369988258234, guid: 456f8537905b57e448780d2666bba744, type: 3}
   encounters_bossCombat:
   - {fileID: 4828943553788522688, guid: ae01a8a517defad4aaeb841c0018e343, type: 3}
   - {fileID: 4828943553788522688, guid: 9c7fe396803f097478bc5e12c7e5eebc, type: 3}
   - {fileID: 4828943553788522688, guid: a45122e9d578c7b4384b118ac909ef20, type: 3}
   - {fileID: 4828943553788522688, guid: 4ce6ed2e2df31b64c85e28d64874d8b4, type: 3}
+  - {fileID: 4828943553788522688, guid: 320a2284f5247f54284735ffa0e7d678, type: 3}
   AcumulatedDamage: 0
-  Enemy_MaxHP: 103
   Enemy_CurrentHP: 100
   TMP_AcumulatedDamage: {fileID: 977100660}
   GO_Healthbar_Root: {fileID: 890606825}
   healthbar: {fileID: 890606827}
-  currentPoison: 0
   amountToHealOnEndRoll: 10
   OnMoneyUpdated:
     m_PersistentCalls:

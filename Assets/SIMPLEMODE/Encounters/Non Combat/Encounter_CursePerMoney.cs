@@ -1,45 +1,15 @@
 using System.Collections;
 using UnityEngine;
 
-public class Encounter_CursePerMoney : Encounter
+//This script haurie de heredar de Encounter_FreePick_Tile pero em fa perea
+public class Encounter_CursePerMoney : Encounter_FreePick_Tile
 {
-
-    Board_Controller_simple boardController;
-    [SerializeField] FreePick freePick;
     [SerializeField] ProfilesGroup PG_Curses;
-    TileController curseTile;
     [SerializeField] int moneyOnCurse = 15;
-    [SerializeField] Texture Tooltip_texture;
-    [SerializeField] string Tooltip_title;
-    public override IEnumerator OnEncounterEnter()
+    public override void OnPickedFreePick()
     {
-        yield return base.OnEncounterEnter();
-
-        boardController = Board_Controller_simple.Instance;
-
-        if (!boardController.isBoardAssembled)
-        {
-            yield return boardController.C_AsembleBoard();
-        }
-        TooltipManager.Instance.RequestTooltip(this);
-
-        curseTile = freePick.SpawnTile(PG_Curses.GetRandomProfile());
-        curseTile.OnAddedToBoard.AddListener(OnAddedCurseToBoard);
-
-        Dices_Controller.Instance.Button_Rolldices.onClick.AddListener(SkipEncounter);
-        Dices_Controller.Instance.SetMainButtonText("SKIP");
-        Dices_Controller.Instance.Button_Rolldices.interactable = true;
-    }
-    void OnAddedCurseToBoard()
-    {
-        curseTile.OnAddedToBoard.RemoveListener(OnAddedCurseToBoard);
         GameController_Simple.Instance.AddMoney(moneyOnCurse);
-        GameController_Simple.Instance.ChangeGameState(GameState.EncountersTransition);
-    }
-    void SkipEncounter()
-    {
-        Destroy(curseTile.gameObject);
-        GameController_Simple.Instance.ChangeGameState(GameState.EncountersTransition);
+        base.OnPickedFreePick();
     }
 
     public override string GetTooltipDescription()
@@ -53,5 +23,8 @@ public class Encounter_CursePerMoney : Encounter
         return false;
     }
 
-
+    public override TileConfig GetTileToSpawn()
+    {
+        return PG_Curses.GetRandomProfile();
+    }
 }

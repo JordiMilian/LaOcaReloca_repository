@@ -18,7 +18,7 @@ public class Tile_Ladybug : TileInfo
         TileController randomTile = MathJ.GetRandomTileInBoard(_Controller, true,true);
 
 
-        yield return randomTile.AddBaseDamage(lastRolledvalue);
+        yield return randomTile.C_IncreaseBaseDamage(lastRolledvalue);
 
         //Feedback
         tileMovement.shakeTile(Intensity.mid);

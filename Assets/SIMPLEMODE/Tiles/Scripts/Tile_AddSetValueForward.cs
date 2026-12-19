@@ -16,7 +16,7 @@ public class Tile_AddSetValueForward : TileInfo
         TileController nextTile = BoardController.TilesList[_Controller.indexInBoard + 1];
         if (nextTile != null)
         {
-            yield return nextTile.AddBaseDamage(Amount);
+            yield return nextTile.C_IncreaseBaseDamage(Amount);
             yield return new WaitForSeconds(0.3f);
         }
     }

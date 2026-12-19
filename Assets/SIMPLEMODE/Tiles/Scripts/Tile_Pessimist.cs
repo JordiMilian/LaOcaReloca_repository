@@ -19,12 +19,11 @@ public class Tile_Pessimist : TileInfo
     }
     public override void EnableExtraLogic() 
     {
-        GameController.OnReachedEndTile_CardEffects.AddEffect(OnReachedEndEffect) ;
+        GameController.OnReachedEndTile_CardEffects.AddEffect(OnReachedEndEffect);
     }
     public override void DisableExtraLogic()
     {
         GameController.OnReachedEndTile_CardEffects.RemoveEffect(OnReachedEndEffect);
-
     }
     IEnumerator OnReachedEndEffect()
     {

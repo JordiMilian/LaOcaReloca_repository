@@ -26,10 +26,6 @@ public class Encounter_Boss_DisableAllLogic : Encounter_Boss
         GameController_Simple.Instance.OnAddedNewTileToBoard_CardEffect.RemoveEffect(C_DisableEnteredTile);
 
     }
-    public override float GetBossHealth(float baseHP)
-    {
-        return baseHP * 0.75f;
-    }
     public override string GetTooltipDescription()
     {
         return "All tiles are disabled(logic)";

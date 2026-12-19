@@ -25,7 +25,7 @@ public class Tile_Oca_LeaderOca : Tile_Oca
         foreach (TileController tile in ocasTiles)
         {
             if (tile == _Controller) { continue; }
-            yield return tile.AddBaseDamage(addedDamageAtOcas);
+            yield return tile.C_IncreaseBaseDamage(addedDamageAtOcas);
             tile.tileMovement.shakeTile(Intensity.low);
             yield return new WaitForSeconds(0.1f);
         }

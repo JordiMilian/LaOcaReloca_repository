@@ -8,7 +8,7 @@ public class Tile_Creatine : TileInfo
     //public override IEnumerator OnPlayerLanded() { yield return base.OnPlayerLanded(); }
     //public override IEnumerator OnPlayerStepped() { yield return base.OnPlayerStepped(); }
     [SerializeField] float multiplieValue = 3;
-    public override float AddBaseDamage(float addedDamage)
+    public override float IncreaseBaseDamage(float addedDamage)
     {
         float totalAddedDamage = addedDamage * multiplieValue;
         _Controller.SetBaseDamage(BaseDamage + totalAddedDamage);

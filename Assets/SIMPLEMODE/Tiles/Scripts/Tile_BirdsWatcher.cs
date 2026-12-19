@@ -26,7 +26,7 @@ public class Tile_BirdsWatcher : TileInfo
         {
             if (landedTile._Info.tileTags.Contains(TileTags.Oca))
             {
-                yield return _Controller.AddBaseDamage(dmgOnLandedAdjacentOca);
+                yield return _Controller.C_IncreaseBaseDamage(dmgOnLandedAdjacentOca);
                 yield break;
             }
         }
@@ -38,28 +38,7 @@ public class Tile_BirdsWatcher : TileInfo
     }
     //public override IEnumerator OnPlayerLanded() { yield return base.OnPlayerLanded(); }
    
-   public override IEnumerator OnPlayerStepped() 
-    {
-        float finalDamage = 0;
-        List<TileController> ocas = MathJ.GetAllTilesWithTag(TileTags.Oca, _Controller, true);
-
-        finalDamage = ocas.Count * dmgPerOca;
-
-        /*
-        List<TileController> adjacentTiles = MathJ.GetAdjacentTiles(_Tile, 1, false, true);
-        foreach(TileController tile in adjacentTiles)
-        {
-            if (tile._Profile.tileTags.Contains(TileTags.Oca))
-            {
-                finalDamage += dmgPerOca;
-            }
-        }*/
-        yield return _Controller.AddBaseDamage(finalDamage);
-        yield return base.OnPlayerStepped();
-
-    }
     public override string GetTooltipText() {
-        return $"{OnCrossed} Increase {AddDamageString(dmgPerOca)} this Tile per OCA in board\n" +
-             $"{OnCustomMessaje("On Landed on Adjacent OCA")} increase {AddDamageString(dmgOnLandedAdjacentOca)} this Tile";
+        return $"{OnCustomMessaje("On Landed on Adjacent OCA")} Give this tile {AddDamageString(dmgOnLandedAdjacentOca)}";
     }
 }

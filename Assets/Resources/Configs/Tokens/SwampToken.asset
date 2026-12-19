@@ -28,7 +28,7 @@ MonoBehaviour:
         rarity: 0
         tileSize: 0
         uniquePrice: 0
-        tileTags: 0400000005000000
+        tileTags: 04000000
         genericSkills: 01000000
         _Controller: {fileID: 0}
         StepsToCross: 2

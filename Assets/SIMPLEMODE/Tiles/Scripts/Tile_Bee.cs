@@ -49,7 +49,7 @@ public class Tile_Bee : Tile_Insect
         List<TileController> adjacentTiles = MathJ.GetAdjacentTiles(_Controller);
         foreach (TileController tile in adjacentTiles)
         {
-            yield return tile.AddBaseDamage(1);
+            yield return tile.C_IncreaseBaseDamage(1);
         }
 
     }

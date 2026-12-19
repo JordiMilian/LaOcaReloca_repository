@@ -187,14 +187,25 @@ public class TileController : MonoBehaviour, IBuyable, ITooltip
         _Info.BaseDamage = newDamage;
         tileMovement.UpdateDmgDisplayText();
     }
-    public virtual IEnumerator AddBaseDamage(float dmgToAdd)
+    public IEnumerator C_TriggerTile()
     {
-        float addedDmg = _Info.AddBaseDamage(dmgToAdd);
+        tileMovement.shakeTile(Intensity.mid);
+        yield return new WaitForSeconds(.2f * GameController.AnimationTimeScale);
+    }
+    public IEnumerator C_AcumulateDamage(float damage)
+    {
+        StartCoroutine( GameController.C_AddAcumulatedDamage(damage));
+        tileMovement.shakeTile(Intensity.mid);
+        yield return tileMovement.DisplayMessage(MathJ.FloatToString(damage, 1), TileMessageType.AddBaseDamage);
+    }
+    public virtual IEnumerator C_IncreaseBaseDamage(float dmgToAdd)
+    {
+        float addedDmg = _Info.IncreaseBaseDamage(dmgToAdd);
         
         tileMovement.shakeTile(Intensity.mid);
         yield return tileMovement.DisplayMessage("+" + MathJ.FloatToString(addedDmg, 1), TileMessageType.AddBaseDamage);
     }
-    public IEnumerator RemoveBaseDamage(float damageToRemove)
+    public IEnumerator C_RemoveBaseDamage(float damageToRemove)
     {
        float removedDmg = _Info.RemoveBaseDamage(damageToRemove);
 

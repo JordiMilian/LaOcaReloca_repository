@@ -9,7 +9,7 @@ public class Encounter_GiveExtraDiceroll : Encounter_SelectedTileEffect
         {
             return;
         }
-        selectedTile._Info.AddGenericSkill(GenericSkills.ExtraDiceroll);
+        selectedTile._Info.AddGenericSkill(GenericSkills.FreeDiceRollOnLanded);
 
         GameController_Simple.Instance.ChangeGameState(GameState.EncountersTransition);
    

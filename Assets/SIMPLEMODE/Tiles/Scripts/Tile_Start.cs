@@ -7,7 +7,7 @@ public class Tile_Start : TileInfo
     {
         return $"{Peaceful}";
     }
-    public override float AddBaseDamage(float addedDamage)
+    public override float IncreaseBaseDamage(float addedDamage)
     {
         return 0;
     }

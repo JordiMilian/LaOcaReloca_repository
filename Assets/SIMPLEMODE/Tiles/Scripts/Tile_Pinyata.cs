@@ -37,7 +37,7 @@ public class Tile_Pinyata : TileInfo
         List<TileController> tilesAround = MathJ.GetAdjacentTiles(_Controller, adjacentDepth);
         foreach (TileController tile in tilesAround)
         {
-            CoroutineRunner.instance.StartCoroutine(tile.AddBaseDamage(addedDmg));
+            CoroutineRunner.instance.StartCoroutine(tile.C_IncreaseBaseDamage(addedDmg));
         }
         yield return new WaitForSeconds(MessajesManager.instance.GetDurationMultiplier());
         yield return base.OnTileFinished();

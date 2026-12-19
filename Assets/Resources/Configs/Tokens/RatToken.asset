@@ -25,12 +25,11 @@ MonoBehaviour:
         BaseDamage: 10
         Title: RAT TOKEN
         tileColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-        tileTexture: {fileID: 2800000, guid: 784b2ad80e67100499d3b4eb4365bf91, type: 3}
         rarity: 0
         tileSize: 0
         uniquePrice: 0
-        tileTags: 0300000004000000
-        genericSkills: 00000000
+        tileTags: 0300000005000000
+        genericSkills: 06000000
         _Controller: {fileID: 0}
         StepsToCross: 0
         remainingSteps: 1

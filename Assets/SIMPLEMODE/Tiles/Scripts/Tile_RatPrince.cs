@@ -13,7 +13,7 @@ public class Tile_RatPrince : TileInfo
     {
         if(tile != _Controller && tile._Info.tileTags.Contains(TileTags.Rat))
         {
-            yield return _Controller.AddBaseDamage(DmgOnCrossedRat);
+            yield return _Controller.C_IncreaseBaseDamage(DmgOnCrossedRat);
         }
     }
    public override void DisableExtraLogic()

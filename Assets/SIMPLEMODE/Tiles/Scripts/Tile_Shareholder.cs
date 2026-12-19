@@ -9,7 +9,7 @@ public class Tile_Shareholder : TileInfo
     }
     IEnumerator OnAddedMoney(int amount)
     {
-        yield return _Controller.AddBaseDamage(amount);
+        yield return _Controller.C_IncreaseBaseDamage(amount);
         yield break;
     }
 

@@ -28,10 +28,10 @@ MonoBehaviour:
         rarity: 1
         tileSize: 0
         uniquePrice: 0
-        tileTags: 0600000004000000
-        genericSkills: 00000000
+        tileTags: 0600000005000000
+        genericSkills: 06000000
         _Controller: {fileID: 0}
         StepsToCross: 0
         remainingSteps: 1
         baseGrowth: 2
-        changeToDuplicate: 0.15
+        changeToDuplicate: 0.3

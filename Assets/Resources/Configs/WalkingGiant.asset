@@ -25,7 +25,6 @@ MonoBehaviour:
         BaseDamage: 15
         Title: GIANT STEPS
         tileColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
-        tileTexture: {fileID: 2800000, guid: a759a0c3211c7af43b69750db08737ec, type: 3}
         rarity: 2
         tileSize: 1
         uniquePrice: 0
@@ -34,4 +33,4 @@ MonoBehaviour:
         _Controller: {fileID: 0}
         StepsToCross: 1
         remainingSteps: 1
-        addedDamageOnStepped: 25
+        addedDamageOnStepped: 5
